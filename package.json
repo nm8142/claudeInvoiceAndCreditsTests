@@ -1,0 +1,28 @@
+{
+  "name": "claudeinvoiceandcreditstests",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "wdio run wdio.conf.js",
+    "wdio": "wdio run ./wdio.conf.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nm8142/claudeInvoiceAndCreditsTests.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/nm8142/claudeInvoiceAndCreditsTests/issues"
+  },
+  "homepage": "https://github.com/nm8142/claudeInvoiceAndCreditsTests#readme",
+  "devDependencies": {
+    "@wdio/cli": "^10.2.0",
+    "@wdio/local-runner": "^10.2.0",
+    "@wdio/mocha-framework": "^10.2.0",
+    "@wdio/spec-reporter": "^10.2.0"
+  }
+}
