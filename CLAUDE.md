@@ -1,6 +1,6 @@
 # Project
 
-Using WebdriverIO, we are testing four components of the Case Credits card on app.thecasework.com: the Add Credit button, the Case Credits table, and the three cards above the table: Issued to Case, Redeemed on Case, and Available Balance (I'm grouping these together as the fourth component).
+Using WebdriverIO, test four components of the Case Credits card on app.thecasework.com: the Add Credit button, the Case Credits table, and the three cards above the table: Issued to Case, Redeemed on Case, and Available Balance (grouped together as the fourth component).
 
 ## WebdriverIO v10
 
