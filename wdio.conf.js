@@ -1,3 +1,5 @@
+try { process.loadEnvFile() } catch {} // .env is optional; real env vars still work
+
 export const config = {
     //
     // ====================
