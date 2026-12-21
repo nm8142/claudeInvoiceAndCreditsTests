@@ -5,6 +5,8 @@ Automated WebdriverIO tests for the **Clients / 3rd Parties** page of theCaseWor
 - Environment: desktop Chrome, light mode, account **MTECH QA - Growth**. Log in with credentials from environment variables (`THECASEWORK_USER`, `THECASEWORK_PASSWORD`). Never write credentials into specs, page objects, or this file.
 - Jira site: `mtechqa.atlassian.net`. Issue URL pattern: `https://mtechqa.atlassian.net/browse/<KEY>`.
 - Components under test (four): the Clients / 3rd Parties table, the Create New Client / 3rd Party modal, the Edit Client view, and the Add Contact modal.
+- Use soft assertions where the app contradicts Jira.
+- Keep logic (e.g. conditionals, loops, variables) out of specs. Add these to the page objects when needed.
 
 ## Using the Jira test cases
 

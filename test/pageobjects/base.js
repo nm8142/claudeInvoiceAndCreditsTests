@@ -9,17 +9,60 @@ export default class Base {
         return $(`[data-testid="${id}"]`)
     }
 
-    /** Fill a field only when a value is given, so callers can pass partial data. */
+    /**
+     * Replace a field's text with real keystrokes. WebdriverIO's setValue('') does not trigger the app's
+     * validation (clearing Name never disabled Create), so select-all + Backspace is used to clear.
+     * Does nothing when `value` is undefined, so callers can pass partial data.
+     */
     async setValue(element, value) {
         if (value === undefined) return
         const el = await element
         await el.waitForDisplayed()
-        await el.setValue(value)
+        // Keystrokes sent while a modal is still animating in can be lost, so retype until the field shows the value.
+        await browser.waitUntil(async () => {
+            await el.click()
+            await browser.keys(['Control', 'a'])
+            await browser.keys('Backspace')
+            if (value !== '') await browser.keys(value)
+            return (await el.getValue()) === value || value.length > 100
+        }, { timeoutMsg: `Could not type "${value.slice(0, 30)}" into the field.`, interval: 200 })
+    }
+
+    /** Move focus out of the current field (some validation only runs on blur). */
+    async leaveField() {
+        await browser.keys('Tab')
+    }
+
+    /** Visible validation messages (Fluent field messages and role=alert), optionally inside one container. */
+    async getValidationMessages(scopeSelector = 'body') {
+        return browser.execute(
+            (scope) => [...new Set(
+                [...document.querySelector(scope).querySelectorAll('[class*="validationMessage"], [role="alert"]')]
+                    .map((e) => e.innerText.trim())
+                    .filter(Boolean),
+            )],
+            scopeSelector,
+        )
+    }
+
+    /** True when a JavaScript alert is open (script-like text must never run). */
+    async isScriptAlertOpen() {
+        return browser.isAlertOpen()
     }
 
     /** Escape a value for use inside a double-quoted CSS attribute selector. */
     cssEscape(value) {
         return String(value).replace(/\\/g, '\\\\').replace(/"/g, '\\"')
+    }
+
+    digitsOf(text) {
+        return String(text).replace(/\D/g, '')
+    }
+
+    /** True when `values` are in order according to `compare`, ascending or descending. Ties are allowed. */
+    isOrdered(values, compare, direction) {
+        const sign = direction === 'ascending' ? 1 : -1
+        return values.every((value, i) => i === 0 || sign * compare(values[i - 1], value) <= 0)
     }
 
     /** Guard for destructive helpers: only records created by the tests may be deleted. */
