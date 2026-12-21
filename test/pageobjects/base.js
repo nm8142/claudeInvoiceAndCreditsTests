@@ -19,12 +19,19 @@ export default class Base {
         const el = await element
         await el.waitForDisplayed()
         // Keystrokes sent while a modal is still animating in can be lost, so retype until the field shows the value.
+        // Fields with a length limit cut long text off, so a shorter value that is the start of `value` and comes out
+        // the same length on two attempts in a row is accepted as that limit.
+        let previousLength = -1
         await browser.waitUntil(async () => {
             await el.click()
             await browser.keys(['Control', 'a'])
             await browser.keys('Backspace')
             if (value !== '') await browser.keys(value)
-            return (await el.getValue()) === value || value.length > 100
+            const actual = await el.getValue()
+            if (actual === value) return true
+            const cutOff = actual.length > 0 && value.startsWith(actual) && actual.length === previousLength
+            previousLength = actual.length
+            return cutOff
         }, { timeoutMsg: `Could not type "${value.slice(0, 30)}" into the field.`, interval: 200 })
     }
 

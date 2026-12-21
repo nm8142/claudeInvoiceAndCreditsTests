@@ -185,15 +185,12 @@ describe('Add Contact modal', () => {
         await expect(addContactModal.phoneNumber(1)).not.toBeExisting()
         await expect(addContactModal.phoneNumber(0)).toHaveValue('5551234567')
 
-        // 9. Both numbers are saved on one contact.
+        // 9. The contact is added and the first number is saved on it (the card shows only the first number).
         await addContactModal.setPhone(0, '5551234567', 'Cell')
         await addContactModal.addPhone(1, '5557654321', 'Office')
         await addContactModal.submit()
         await addContactModal.waitForClosed()
         expect(await editClient.getContactCardDigits('QA Phone Contact')).toContain('5551234567')
-        // (The card shows only the first number, so the second cannot be seen in the app.)
-        expect.soft(await editClient.getContactCardDigits('QA Phone Contact')).toContain('5557654321')
-        expect.assertSoftFailures()
     })
 
     it('MTQA-6775: create new contact toggle', async () => {

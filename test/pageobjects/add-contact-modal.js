@@ -25,7 +25,16 @@ class AddContactModal extends Base {
     phoneNumber(index = 0) { return this.dialog.$(`[data-testid="phone-panel-number-input-${index}"]`) }
     removePhoneButton(index) { return this.dialog.$(`[data-testid="phone-panel-remove-button-${index}"]`) }
 
-    async waitForOpen() { await this.heading.waitForDisplayed() }
+    /**
+     * After a contact was added, the reopened modal first still holds that contact's name and clears it a few
+     * seconds later, wiping anything typed in between and leaving Add New Contact disabled. Wait for that reset.
+     */
+    async waitForOpen() {
+        await this.heading.waitForDisplayed()
+        await browser.waitUntil(async () => (await this.name.getValue()) === '', {
+            timeoutMsg: 'The Add Contact modal never cleared the previous contact\'s name.',
+        })
+    }
     async waitForClosed() {
         await browser.waitUntil(async () => !(await this.dialog.isDisplayed()), {
             timeoutMsg: 'The Add Contact modal did not close.',

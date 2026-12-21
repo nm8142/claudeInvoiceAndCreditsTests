@@ -91,11 +91,13 @@ class ClientsTable extends Base {
 
     /** Waits until the number of rows stops changing (search and delete update the table asynchronously). */
     async waitForRowsToSettle() {
+        let previous
         await browser.waitUntil(async () => {
-            const before = await this.getRowCount()
-            await browser.pause(500)
-            return before === (await this.getRowCount())
-        }, { timeoutMsg: 'The table rows kept changing.' })
+            const current = await this.getRowCount()
+            const settled = current === previous
+            previous = current
+            return settled
+        }, { interval: 500, timeoutMsg: 'The table rows kept changing.' })
     }
 
     // --- Search -------------------------------------------------------------------------------------------

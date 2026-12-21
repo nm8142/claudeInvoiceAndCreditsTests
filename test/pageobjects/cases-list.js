@@ -13,11 +13,13 @@ class CasesList extends Base {
     async countCasesRetainedBy(clientName) {
         await this.open()
         await this.searchBox.setValue(clientName)
+        let previous
         await browser.waitUntil(async () => {
-            const before = await this.#getRetainedByNames()
-            await browser.pause(1000)
-            return JSON.stringify(before) === JSON.stringify(await this.#getRetainedByNames())
-        }, { timeoutMsg: 'The cases list kept changing.' })
+            const current = JSON.stringify(await this.#getRetainedByNames())
+            const settled = current === previous
+            previous = current
+            return settled
+        }, { interval: 1000, timeoutMsg: 'The cases list kept changing.' })
         return (await this.#getRetainedByNames()).filter((name) => name === clientName).length
     }
 
