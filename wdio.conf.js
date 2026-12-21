@@ -54,7 +54,7 @@ export const config = {
     capabilities: [{
         // capabilities for local browser web tests
         browserName: 'chrome',
-        'goog:chromeOptions': { args: ['--headless=new'] }
+        'goog:chromeOptions': { args: ['--headless=new', '--no-sandbox', '--window-size=1280,720'] }
     }],
 
     //
